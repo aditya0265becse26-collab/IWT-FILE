@@ -1,0 +1,194 @@
+: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Ensures proper scaling across mobile, tablet, and desktop screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | Annual College Symposium</title>
+
+  <!-- 1. RESOURCE HINTS: Preconnect to external font/CDN origins -->
+  <link rel="preconnect" href="https://googleapis.com" crossorigin>
+  
+  <!-- 2. PRELOAD LCP IMAGE: Loads the main hero banner immediately -->
+  <link rel="preload" as="image" href="hero-banner.webp" type="image/webp" fetchpriority="high">
+
+  <!-- 3. CRITICAL CSS INLINED: Eliminates render-blocking CSS for above-the-fold content -->
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --text: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.6;
+    }
+    /* Header & Responsive Navigation */
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.25rem; font-weight: 500; }
+    
+    /* Hero Section with dynamic viewport height fallback */
+    .hero {
+      position: relative;
+      min-height: 60vh;
+      min-height: 60dvh; /* Modern mobile browser address-bar fix */
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #fff;
+      background: #1e293b;
+      padding: 2rem 5%;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    /* Responsive Grid Layout */
+    .container { max-width: 1200px; margin: 3rem auto; padding: 0 5%; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9; /* Prevents Cumulative Layout Shift (CLS) */
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 1.25rem; }
+    
+    /* Responsive Media Container */
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+
+  <!-- 4. NON-CRITICAL CSS: Loaded asynchronously without blocking page render -->
+  <link rel="preload" href="styles-noncritical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="styles-noncritical.css"></noscript>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><strong>TechFest '26</strong></div>
+    <nav aria-label="Primary Navigation">
+      <a href="#events">Events</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#register">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: Eager-loaded LCP image with modern format fallback -->
+    <section class="hero">
+      <picture>
+        <source srcset="hero-banner.avif" type="image/avif">
+        <source srcset="hero-banner.webp" type="image/webp">
+        <img src="hero-banner.jpg" alt="Students collaborating at TechFest" width="1600" height="900" fetchpriority="high">
+      </picture>
+      <div class="hero-content">
+        <h1>Annual College Tech & Cultural Fest</h1>
+        <p>Join 2,000+ innovators for hackathons, robotics, and live music.</p>
+        <a href="#register" class="btn">Register Now</a>
+      </div>
+    </section>
+
+    <!-- EVENT CARDS: Lazy-loaded responsive images with explicit dimensions -->
+    <section id="events" class="container">
+      <h2 style="margin-bottom: 1.5rem;">Featured Events</h2>
+      <div class="grid">
+        <article class="card">
+          <img 
+            src="hackathon-800.webp" 
+            srcset="hackathon-400.webp 400w, hackathon-800.webp 800w"
+            sizes="(max-width: 600px) 100vw, 400px"
+            alt="24-Hour Coding Hackathon" 
+            width="800" 
+            height="450" 
+            loading="lazy" 
+            decoding="async">
+          <div class="card-body">
+            <h3>24-Hour Hackathon</h3>
+            <p>Build real-world AI and web solutions with your team.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img 
+            src="robotics-800.webp" 
+            srcset="robotics-400.webp 400w, robotics-800.webp 800w"
+            sizes="(max-width: 600px) 100vw, 400px"
+            alt="Autonomous Robotics Challenge" 
+            width="800" 
+            height="450" 
+            loading="lazy" 
+            decoding="async">
+          <div class="card-body">
+            <h3>RoboWars Arena</h3>
+            <p>Compete in custom-built autonomous and RC robot battles.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OPTIMIZED MEDIA SECTION: Poster image + preload="none" prevents heavy initial download -->
+    <section id="highlights" class="container">
+      <h2 style="margin-bottom: 1.5rem;">Last Year's Aftermovie</h2>
+      <div class="video-wrapper">
+        <video controls preload="none" poster="aftermovie-poster.webp" width="1280" height="720">
+          <source src="aftermovie.webm" type="video/webm">
+          <source src="aftermovie.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. DEFERRED JAVASCRIPT: Executes after HTML parsing completes -->
+  <script src="app.js" defer></script>
+</body>
+</html>

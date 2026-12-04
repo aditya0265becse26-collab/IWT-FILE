@@ -1,0 +1,340 @@
+:  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Pseudo-Classes & Pseudo-Elements Showcase</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    /* ::selection pseudo-element styles highlighted text */
+    ::selection {
+      background-color: #6366f1;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    /* 1. DECORATIVE HEADING UNDERLINE (::after) */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      position: relative;
+      display: inline-block;
+      font-size: 2.2rem;
+      color: #0f172a;
+      padding-bottom: 0.5rem;
+    }
+
+    header h1::after {
+      content: "";
+      position: absolute;
+      left: 25%;
+      bottom: 0;
+      width: 50%;
+      height: 4px;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      border-radius: 2px;
+    }
+
+    /* 2. CARDS WITH STATUS RIBBON (::before) & HOVER STATE (:hover) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      position: relative;
+      background: #ffffff;
+      padding: 1.75rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    /* Pseudo-class :hover */
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Decorative top accent bar using ::before */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background-color: #6366f1;
+    }
+
+    /* Functional "NEW" badge inserted via ::after on specific cards */
+    .card.featured::after {
+      content: "FEATURED";
+      position: absolute;
+      top: 14px;
+      right: -28px;
+      background-color: #ec4899;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      padding: 4px 30px;
+      transform: rotate(45deg);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* 3. BLOCKQUOTE WITH DECORATIVE QUOTATION MARKS (::before & ::after) */
+    blockquote {
+      position: relative;
+      background: #ffffff;
+      padding: 2rem 2.5rem;
+      border-left: 4px solid #6366f1;
+      border-radius: 8px;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+      color: #334155;
+    }
+
+    blockquote::before {
+      content: "“";
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      font-size: 4rem;
+      color: #c7d2fe;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    blockquote::after {
+      content: " — Styled purely with CSS";
+      font-style: normal;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #6366f1;
+    }
+
+    /* 4. CUSTOM CHECKLIST (:nth-child & ::before) */
+    .task-list {
+      list-style: none;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 2.5rem;
+    }
+
+    .task-list li {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Structural pseudo-class :nth-child(odd) */
+    .task-list li:nth-child(odd) {
+      background-color: #f8fafc;
+    }
+
+    /* Custom checkmark icon inserted before each list item */
+    .task-list li::before {
+      content: "✔";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background-color: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* 5. FUNCTIONAL TOOLTIP & ANIMATED BUTTON (:hover, :focus, attr()) */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: #6366f1;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #4f46e5;
+    }
+
+    /* Arrow icon slides right on hover */
+    .btn::after {
+      content: " →";
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover::after {
+      transform: translateX(5px);
+    }
+
+    /* Functional Tooltip reading HTML data-tooltip attribute via attr() */
+    .tooltip-trigger {
+      position: relative;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: help;
+    }
+
+    .tooltip-trigger::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%) translateY(5px);
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Show tooltip on :hover or keyboard :focus */
+    .tooltip-trigger:hover::before,
+    .tooltip-trigger:focus::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 6. FORM INPUT FOCUS & REQUIRED INDICATOR (:focus, :valid, :invalid) */
+    .form-box {
+      margin-top: 2.5rem;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 12px;
+    }
+
+    .form-box label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Adds red asterisk automatically to labels with .required */
+    .form-box label.required::after {
+      content: " *";
+      color: #ef4444;
+    }
+
+    .form-box input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-box input:focus {
+      border-color: #6366f1;
+    }
+
+    .form-box input:valid {
+      border-color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CSS Pseudo-Elements &amp; Classes</h1>
+    </header>
+
+    <!-- Cards Section -->
+    <section class="grid">
+      <article class="card">
+        <h2>Clean HTML Markup</h2>
+        <p>No extra spans or icon tags were added to create the top border bar or hover elevation.</p>
+      </article>
+
+      <article class="card featured">
+        <h2>Corner Ribbon Badge</h2>
+        <p>The diagonal "FEATURED" banner is generated entirely by a <code>::after</code> pseudo-element.</p>
+      </article>
+    </section>
+
+    <!-- Blockquote Section -->
+    <blockquote>
+      CSS pseudo-elements let you style specific parts of an element or insert decorative and functional content without cluttering your HTML document.
+    </blockquote>
+
+    <!-- Checklist Section -->
+    <ul class="task-list">
+      <li>Custom circular checkmarks generated via <code>::before</code></li>
+      <li>Alternating row shading styled with <code>:nth-child(odd)</code></li>
+      <li>Custom text highlight color using <code>::selection</code></li>
+    </ul>
+
+    <!-- Interactive Buttons & Tooltips -->
+    <section class="actions">
+      <a href="#demo" class="btn">Hover Me</a>
+      <span class="tooltip-trigger" tabindex="0" data-tooltip="Generated from data-tooltip via attr()!">
+        Hover or Focus for Tooltip
+      </span>
+    </section>
+
+    <!-- Form Validation States -->
+    <form class="form-box" onsubmit="return false;">
+      <label for="email" class="required">Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com" required />
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,349 @@
+: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Essential viewport meta tag for responsive scaling across devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Pulse — Responsive News Portal</title>
+  <style>
+    /* =========================================
+       1. BASE & MOBILE-FIRST STYLES (< 768px)
+       ========================================= */
+    :root {
+      --primary-color: #1a202c;
+      --accent-color: #e53e3e;
+      --bg-color: #f7fafc;
+      --card-bg: #ffffff;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      /* Base font size: 1rem = 16px */
+      font-size: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header using viewport width/height and relative units */
+    header {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 1.25rem 5vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      /* Fluid typography scaling with viewport width */
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: #edf2f7;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.25em 0.5em;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Breaking News Ticker */
+    .breaking-banner {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      padding: 0.5rem 5vw;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Main Container using percentage width and rem spacing */
+    .container {
+      width: 92%;
+      max-width: 80rem; /* 1280px cap for ultra-wide monitors */
+      margin: 1.5rem auto;
+      display: grid;
+      grid-template-columns: 1fr; /* Single column on mobile */
+      gap: 1.5rem;
+    }
+
+    /* Hero Feature Section using viewport height */
+    .hero-article {
+      background: var(--card-bg);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 30vh; /* Scales dynamically with viewport height */
+      min-height: 12rem;
+      background: linear-gradient(135deg, #2b6cb0, #2c5282);
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .hero-content {
+      padding: 1.25rem;
+    }
+
+    .category-tag {
+      display: inline-block;
+      background: #fed7d7;
+      color: #9b2c2c;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2em 0.6em;
+      border-radius: 0.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr; /* 1 column on mobile */
+      gap: 1.25rem;
+    }
+
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .news-card p {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.5rem;
+    }
+
+    /* Sidebar (Trending) */
+    .sidebar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+      height: fit-content;
+    }
+
+    .sidebar h3 {
+      font-size: 1.15rem;
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .trending-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .trending-list li {
+      font-size: 0.925rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .trending-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    footer {
+      background: var(--primary-color);
+      color: #a0aec0;
+      text-align: center;
+      padding: 2rem 5vw;
+      margin-top: 3rem;
+      font-size: 0.875rem;
+    }
+
+    /* =========================================
+       2. TABLET BREAKPOINT (min-width: 768px)
+       ========================================= */
+    @media screen and (min-width: 48rem) { /* 768px */
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .hero-image {
+        height: 38vh;
+      }
+
+      /* Switch news cards to a 2-column grid on tablets */
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* =========================================
+       3. DESKTOP BREAKPOINT (min-width: 1024px)
+       ========================================= */
+    @media screen and (min-width: 64rem) { /* 1024px */
+      /* Main layout splits into 70% content area and 30% sidebar */
+      .container {
+        grid-template-columns: 2.3fr 1fr;
+        align-items: start;
+      }
+
+      .hero-image {
+        height: 45vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">THE DAILY <span>PULSE</span></div>
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#">World</a></li>
+        <li><a href="#">Technology</a></li>
+        <li><a href="#">Business</a></li>
+        <li><a href="#">Science</a></li>
+        <li><a href="#">Sports</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="breaking-banner">
+    BREAKING: Global Climate Summit Reaches Historic Clean Energy Accord
+  </div>
+
+  <main class="container">
+    <!-- Primary Content Area -->
+    <section class="main-feed">
+      <!-- Lead Story -->
+      <article class="hero-article">
+        <div class="hero-image">Featured Coverage • Geneva</div>
+        <div class="hero-content">
+          <span class="category-tag">World News</span>
+          <h1>Nations Commit to Tripling Renewable Grid Capacity by 2035</h1>
+          <p>Delegates from over 140 countries signed a binding framework today aimed at accelerating grid modernization, battery storage deployment, and cross-border energy sharing.</p>
+          <div class="meta">By Elena Vance • Updated 18 mins ago</div>
+        </div>
+      </article>
+
+      <!-- Secondary Articles Grid -->
+      <div class="news-grid" style="margin-top: 1.5rem;">
+        <article class="news-card">
+          <div>
+            <span class="category-tag">Technology</span>
+            <h2>Next-Gen Quantum Processors Achieve Record Error Correction</h2>
+            <p>Researchers demonstrated a fault-tolerant logical qubit architecture capable of sustaining coherence ten times longer than prior models.</p>
+          </div>
+          <div class="meta">By Marcus Chen • 1 hour ago</div>
+        </article>
+
+        <article class="news-card">
+          <div>
+            <span class="category-tag">Business</span>
+            <h2>Central Banks Signal Steady Rates Amid Cooling Inflation Data</h2>
+            <p>Global equity markets rallied moderately following fresh consumer price reports showing core inflation returning near target thresholds.</p>
+          </div>
+          <div class="meta">By Priya Nair • 2 hours ago</div>
+        </article>
+
+        <article class="news-card">
+          <div>
+            <span class="category-tag">Science</span>
+            <h2>Deep-Ocean Survey Maps Thousands of Uncharted Seamounts</h2>
+            <p>High-resolution satellite altimetry revealed underwater mountain ranges critical to understanding deep-sea currents and marine biodiversity.</p>
+          </div>
+          <div class="meta">By Dr. Aris Thorne • 3 hours ago</div>
+        </article>
+
+        <article class="news-card">
+          <div>
+            <span class="category-tag">Sports</span>
+            <h2>Championship Finals Set After Dramatic Overtime Semifinal</h2>
+            <p>A last-second defensive stop secured a spot in Sunday's title match after four quarters of back-and-forth scoring.</p>
+          </div>
+          <div class="meta">By Jordan Taylor • 4 hours ago</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Trending Headlines</h3>
+      <ul class="trending-list">
+        <li><strong>1.</strong> Urban transit systems adopt contactless biometric ticketing across major hubs.</li>
+        <li><strong>2.</strong> New agricultural study highlights drought-resistant wheat hybrids.</li>
+        <li><strong>3.</strong> Space agency confirms launch window for lunar polar rover mission.</li>
+        <li><strong>4.</strong> Electric aviation startup completes first regional passenger test flight.</li>
+        <li><strong>5.</strong> Museum unveils restored Renaissance frescoes after five-year conservation.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 The Daily Pulse Media Group. Built with responsive CSS Grid, Flexbox, and fluid units.</p>
+  </footer>
+
+</body>
+</html>

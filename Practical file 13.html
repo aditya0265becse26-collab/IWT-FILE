@@ -1,0 +1,184 @@
+: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product & Service Card Layout</title>
+  <style>
+    /* 1. CSS box-sizing: Ensures padding and border are included in the element's total width and height */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      padding: 40px 20px;
+    }
+
+    /* Container to center and wrap cards */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* 2. Card Styling using width, height, background, border, padding, and margin */
+    .card {
+      width: 320px;                  /* Fixed width */
+      height: 440px;                 /* Fixed height */
+      background-color: #ffffff;     /* Card background */
+      border: 1px solid #dce1e7;     /* Subtle outer border */
+      border-radius: 12px;           /* Rounded corners */
+      padding: 20px;                 /* Inner spacing between border and content */
+      margin: 16px;                  /* Outer spacing separating cards */
+      
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card Image / Header Banner */
+    .card-banner {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      border-radius: 8px;
+      margin-bottom: 16px;           /* Space below banner */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .service-banner {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    /* Card Content */
+    .card-tag {
+      display: inline-block;
+      background-color: #eef2ff;
+      color: #4f46e5;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .service-tag {
+      background-color: #ecfdf5;
+      color: #059669;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .card-description {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Card Footer (Price & Action Button) */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #f1f5f9; /* Divider border */
+      padding-top: 14px;             /* Space above footer text */
+    }
+
+    .card-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .card-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #64748b;
+    }
+
+    .card-btn {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .card-btn:hover {
+      background-color: #4338ca;
+    }
+
+    .service-btn {
+      background-color: #10b981;
+    }
+
+    .service-btn:hover {
+      background-color: #059669;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    
+    <!-- Product Card -->
+    <div class="card">
+      <div>
+        <div class="card-banner">Product Image</div>
+        <span class="card-tag">HARDWARE</span>
+        <h3 class="card-title">Wireless Studio Headphones</h3>
+        <p class="card-description">Active noise cancellation with 40-hour battery life and spatial audio support.</p>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">$199</div>
+        <button class="card-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Service Card -->
+    <div class="card">
+      <div>
+        <div class="card-banner service-banner">Service Banner</div>
+        <span class="card-tag service-tag">CONSULTING</span>
+        <h3 class="card-title">Cloud Infrastructure Audit</h3>
+        <p class="card-description">Comprehensive security, performance, and cost-optimization review for your cloud stack.</p>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">$450 <span>/ session</span></div>
+        <button class="card-btn service-btn">Book Now</button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
+
